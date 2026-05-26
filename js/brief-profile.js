@@ -1,30 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Inisialisasi GSAP
-    gsap.registerPlugin(ScrollTrigger);
-
     // Progress Bar
     const progressBar = document.getElementById('progressBar');
     window.addEventListener('scroll', () => {
         const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const scrolled = (window.scrollY / windowHeight) * 100;
         progressBar.style.width = `${scrolled}%`;
-    });
-
-    // Scroll to Top Button
-    const scrollTopBtn = document.getElementById('scrollTop');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            scrollTopBtn.classList.add('visible');
-        } else {
-            scrollTopBtn.classList.remove('visible');
-        }
-    });
-
-    scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
     });
 
     // Animasi Hero Section
@@ -106,19 +86,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Event Listeners untuk Menu
     menuItems.forEach((item, index) => {
         item.addEventListener('click', () => updateSection(index));
-    });
-
-    // Navigasi dengan Tombol
-    document.getElementById('prev-btn').addEventListener('click', () => {
-        let newIndex = currentIndex - 1;
-        if (newIndex < 0) newIndex = tabs.length - 1;
-        updateSection(newIndex);
-    });
-
-    document.getElementById('next-btn').addEventListener('click', () => {
-        let newIndex = currentIndex + 1;
-        if (newIndex >= tabs.length) newIndex = 0;
-        updateSection(newIndex);
     });
 
     // Efek Parallax
@@ -233,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-// Navigation buttons functionality dengan animasi halaman
+// Navigation buttons - navigate between Tentang Kami pages
 const pages = [
     'brief-profile.html',
     'history.html',
@@ -243,61 +210,30 @@ const pages = [
 ];
 
 function getCurrentPageIndex() {
-    const currentPath = window.location.pathname;
-    const currentPage = currentPath.split('/').pop();
-    return pages.indexOf(currentPage);
+    const currentPage = window.location.pathname.split('/').pop();
+    const pageWithExt = currentPage.endsWith('.html') ? currentPage : currentPage + '.html';
+    const idx = pages.indexOf(pageWithExt);
+    return idx >= 0 ? idx : 0;
 }
 
-function navigateToPage(direction) {
-    const currentIndex = getCurrentPageIndex();
-    let nextIndex;
-    
-    if (direction === 'next') {
-        nextIndex = currentIndex + 1;
-        if (nextIndex >= pages.length) nextIndex = 0;
-    } else {
-        nextIndex = currentIndex - 1;
-        if (nextIndex < 0) nextIndex = pages.length - 1;
-    }
+const prevNavBtn = document.querySelector('.nav-btn.prev');
+const nextNavBtn = document.querySelector('.nav-btn.next');
 
-    // Animasi transisi halaman
-    const content = document.querySelector('.about-content');
-    gsap.to(content, {
-        opacity: 0,
-        x: direction === 'next' ? -100 : 100,
-        duration: 0.5,
-        ease: 'power2.inOut',
-        onComplete: () => {
-            window.location.href = pages[nextIndex];
-        }
+if (prevNavBtn) {
+    prevNavBtn.addEventListener('click', () => {
+        const currentIndex = getCurrentPageIndex();
+        const prevIndex = currentIndex - 1 < 0 ? pages.length - 1 : currentIndex - 1;
+        window.location.href = pages[prevIndex];
     });
 }
 
-// Event listener untuk tombol navigasi
-document.querySelector('.nav-btn.prev').addEventListener('click', () => {
-    navigateToPage('prev');
-});
-
-document.querySelector('.nav-btn.next').addEventListener('click', () => {
-    navigateToPage('next');
-});
-
-// Update menu aktif berdasarkan halaman saat ini
-function updateActiveMenu() {
-    const currentIndex = getCurrentPageIndex();
-    const menuItems = document.querySelectorAll('.menu-item');
-    
-    menuItems.forEach((item, index) => {
-        if (index === currentIndex) {
-            item.classList.add('active');
-        } else {
-            item.classList.remove('active');
-        }
+if (nextNavBtn) {
+    nextNavBtn.addEventListener('click', () => {
+        const currentIndex = getCurrentPageIndex();
+        const nextIndex = currentIndex + 1 >= pages.length ? 0 : currentIndex + 1;
+        window.location.href = pages[nextIndex];
     });
 }
-
-// Panggil updateActiveMenu saat halaman dimuat
-document.addEventListener('DOMContentLoaded', updateActiveMenu);
 
 const menuItems = document.querySelectorAll('.menu-item');
 menuItems.forEach((item) => {
@@ -324,47 +260,6 @@ menuItems.forEach((item) => {
                 targetSection.scrollIntoView({ behavior: 'smooth' });
             }
         }
-    });
-});
-
-function updateActiveSection(index) {
-    // Update menu items
-    menuItems.forEach(item => item.classList.remove('active'));
-    menuItems[index].classList.add('active');
-
-    // Update title
-    const titles = [
-        'PROFIL SINGKAT',
-        'KEBIJAKAN INTEGRASI',
-        'SEJARAH',
-        'NILAI PERUSAHAAN',
-        'MANUFAKTUR',
-        'PASAR'
-    ];
-    sectionTitle.textContent = titles[index];
-
-    // Scroll to section
-    const targetSection = document.querySelector(`#${sections[index]}`);
-    if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth' });
-    }
-}
-
-prevBtn.addEventListener('click', () => {
-    currentSectionIndex = (currentSectionIndex - 1 + sections.length) % sections.length;
-    updateActiveSection(currentSectionIndex);
-});
-
-nextBtn.addEventListener('click', () => {
-    currentSectionIndex = (currentSectionIndex + 1) % sections.length;
-    updateActiveSection(currentSectionIndex);
-});
-
-// Menu item click handling
-menuItems.forEach((item, index) => {
-    item.addEventListener('click', () => {
-        currentSectionIndex = index;
-        updateActiveSection(currentSectionIndex);
     });
 });
 
