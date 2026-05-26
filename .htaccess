@@ -1,0 +1,20 @@
+# 1. Nonaktifkan directory listing
+Options -Indexes
+
+# 2. Redirect root (/) ke home.html (tanpa mengubah URL browser)
+RewriteRule ^$ homepage.html [L]
+
+# 3. Prioritaskan index.html sebagai default document
+DirectoryIndex index.html home.html
+
+# Aturan rewrite yang sudah ada (tetap pertahankan)
+RewriteEngine On
+RewriteBase /
+
+# Redirect dari /nama.html ke /nama (ubah URL di browser)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.html\ HTTP/
+RewriteRule ^([^/]+)\.html$ /$1 [R=301,L]
+
+# Jika /nama diakses, tampilkan nama.html (tanpa ubah URL)
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/]+)/?$ $1.html [L]

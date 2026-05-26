@@ -1,0 +1,1795 @@
+:root {
+    --primary-color: #09008a;
+    --secondary-color: #0d0086;
+    --accent-color: #000879;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --bg-light: #f5f5f5;
+    --transition: all 0.3s ease;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --gradient-bg: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* Progress Bar */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--primary-color);
+    z-index: 9999;
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+/* Scroll to Top Button */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Navbar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 65px;
+    transition: transform 0.3s ease;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: 'Roboto Condensed', sans-serif;
+    transition: var(--transition);
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* Dropdown Menu */
+.has-dropdown {
+    position: relative;
+}
+
+.about-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.has-dropdown:hover .about-dropdown {
+    display: block;
+}
+
+.about-dropdown li {
+    display: block;
+}
+
+.about-dropdown li a {
+    padding: 10px 15px;
+    display: block;
+    color: #333;
+    text-decoration: none;
+}
+
+.about-dropdown li a:hover {
+    background-color: #f5f5f5;
+}
+
+/* Search Container */
+.search-container {
+    position: relative;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+}
+
+.search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    padding: 0.5rem;
+    width: 200px;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Hero Banner Styles */
+.hero-banner {
+    position: relative;
+    height: 85vh; /* Mengurangi tinggi untuk tampilan yang lebih proporsional */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: #000;
+    margin-top: 80px; /* Memberikan ruang untuk navbar */
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.background-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) contrast(1.1); /* Menggelapkan background untuk keterbacaan yang lebih baik */
+}
+
+.overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+}
+
+.hero-text {
+    max-width: 800px;
+    position: relative;
+    padding-left: 3rem;
+    margin-top: 50px; /* Mengubah posisi vertikal ke bawah */
+}
+
+.hero-text::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px; /* Memperbesar ketebalan garis */
+    height: 100%;
+    background: #09008a;
+    border-radius: 4px;
+}
+
+.subtitle {
+    font-size: 1.3rem; /* Memperbesar ukuran subtitle */
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+.title {
+    font-size: 4.5rem; /* Memperbesar ukuran title */
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    text-transform: uppercase;
+    font-family: 'Teko', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    letter-spacing: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-text {
+        padding-left: 2.5rem;
+        margin-top: 40px;
+    }
+
+    .title {
+        font-size: 3.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-text {
+        padding-left: 2rem;
+        margin-top: 30px;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .title {
+        font-size: 3.2rem;
+    }
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.menu-sidebar {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.97);
+    padding: 2.5rem 2rem;
+    border-radius: 15px 0 0 15px;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    z-index: 3;
+    backdrop-filter: blur(10px);
+    width: 280px; /* Lebar tetap untuk konsistensi */
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    margin-bottom: 1.2rem;
+}
+
+.menu-item:last-child {
+    margin-bottom: 0;
+}
+
+.menu-item a {
+    color: #333;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    display: block;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.menu-item.active a {
+    color: #09008a;
+    font-weight: 600;
+    background: rgba(9, 0, 138, 0.08);
+}
+
+.menu-item a:hover {
+    color: #09008a;
+    transform: translateX(8px);
+    background: rgba(9, 0, 138, 0.05);
+}
+
+/* Navigation Controls */
+.navigation-controls {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    z-index: 3;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.nav-btn i {
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-text {
+        padding-left: 2rem;
+        margin-top: -30px;
+    }
+
+    .title {
+        font-size: 3.2rem;
+    }
+
+    .menu-sidebar {
+        display: none;
+    }
+
+    .overlay {
+        padding: 0 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 80vh;
+    }
+
+    .hero-text {
+        padding-left: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .title {
+        font-size: 2.8rem;
+    }
+
+    .nav-btn {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nav-btn i {
+        font-size: 1.1rem;
+    }
+}
+
+.about-content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem;
+    flex: 1;
+}
+
+.hero-text {
+    margin-top: 4rem;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.menu-sidebar {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    z-index: 3;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    margin: 1rem 0;
+}
+
+.menu-item a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+.menu-item.active a,
+.menu-item a:hover {
+    opacity: 1;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    position: relative;
+}
+
+.menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 50%;
+    width: 3px;
+    height: 20px;
+    background: #000879;
+    transform: translateY(-50%);
+}
+
+.navigation-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 40px; /* Sesuaikan nilai ini sesuai kebutuhan */
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    z-index: 3;
+}
+
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+/* Kembalikan ke style scroll-top yang awal */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Scroll to Top Button */
+.progress-wrap {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    height: 46px;
+    width: 46px;
+    cursor: pointer;
+    display: block;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(9, 0, 138, 0.2);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.progress-wrap.active-progress {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.progress-wrap::after {
+    position: absolute;
+    content: '\f077';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    text-align: center;
+    line-height: 46px;
+    font-size: 18px;
+    color: var(--primary-color);
+    left: 0;
+    top: 0;
+    height: 46px;
+    width: 46px;
+    cursor: pointer;
+    display: block;
+    z-index: 1;
+}
+
+.progress-wrap svg path {
+    fill: none;
+}
+
+.progress-wrap svg.progress-circle path {
+    stroke: var(--primary-color);
+    stroke-width: 4;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .about-container {
+        flex-direction: column;
+    }
+    
+    .about-sidebar {
+        width: 100%;
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .certification-badges {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-left: 20px;
+    }
+    
+    .timeline::before {
+        left: 0;
+    }
+}
+
+/* Fixed responsive issues */
+@media (max-width: 992px) {
+    .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quality-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--dark-wood);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        z-index: 999;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .about-dropdown {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        transition: max-height 0.3s ease;
+        background: rgba(0, 0, 0, 0.1);
+    }
+    
+    .about-dropdown.active {
+        max-height: 300px;
+    }
+    
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: var(--light-wood);
+        transition: all 0.3s ease;
+    }
+    
+    .search-container {
+        margin-right: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .process-timeline {
+        grid-template-columns: 1fr;
+    }
+    
+    .quality-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-container {
+        display: none;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .production-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* Main Content Styling */
+main {
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../css/assets/wood-texture.jpg') center/cover;
+    opacity: 0.03;
+    z-index: 0;
+}
+
+.about-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.about-content {
+    position: relative;
+}
+
+/* Philosophy Intro */
+.philosophy-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.philosophy-intro h2 {
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1rem;
+}
+
+.philosophy-intro h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-bg);
+    border-radius: 3px;
+}
+
+.text-primary {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Philosophy Grid Layout */
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.philosophy-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.philosophy-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-bg);
+}
+
+.philosophy-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(9, 0, 138, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.philosophy-card:hover .card-icon {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.card-icon i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.philosophy-card:hover .card-icon i {
+    color: white;
+}
+
+.philosophy-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.philosophy-card p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    opacity: 0.9;
+}
+
+/* Mission List */
+.mission-list {
+    padding-left: 1.2rem;
+    margin-top: 1rem;
+}
+
+.mission-list li {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    position: relative;
+    padding-left: 1.5rem;
+    line-height: 1.6;
+}
+
+.mission-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+/* Values Section */
+.values-section {
+    padding: 4rem 0;
+    background: var(--light-bg);
+}
+
+.values-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    position: relative;
+}
+
+.values-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--gradient-bg);
+}
+
+.values-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.value-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.value-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-bg);
+    transition: width 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.value-item:hover::before {
+    width: 100%;
+    opacity: 0.1;
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.value-item:hover .value-icon {
+    transform: scale(1.1);
+}
+
+.value-content h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.value-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Animasi untuk value items */
+.value-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.value-item.scroll-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .values-container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+    
+    .values-title {
+        font-size: 2rem;
+    }
+    
+    .value-item {
+        padding: 1.5rem;
+    }
+}
+
+/* Commitment Section */
+.commitment-section {
+    background: url('../css/assets/wood-texture.jpg') center/cover;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 3rem;
+}
+
+.commitment-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.commitment-content {
+    position: relative;
+    z-index: 2;
+    padding: 3.5rem;
+    color: white;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.commitment-content h3 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.commitment-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.commitment-signature {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    margin-top: 2rem;
+}
+
+.commitment-signature span {
+    display: block;
+    font-size: 1rem;
+    opacity: 0.7;
+    font-family: 'Roboto Condensed', sans-serif;
+    margin-top: 0.3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .philosophy-intro h2 {
+        font-size: 2.4rem;
+    }
+    
+    .text-primary {
+        font-size: 1.1rem;
+    }
+    
+    .philosophy-card {
+        padding: 2rem;
+    }
+    
+    .card-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .commitment-content {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .philosophy-intro h2 {
+        font-size: 2rem;
+    }
+    
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .values-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .value-item {
+        padding: 1.5rem;
+    }
+    
+    .commitment-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .commitment-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Animation Effects */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animasi Lanjutan */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeInStagger {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.philosophy-intro, .philosophy-card, .value-item, .commitment-section {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.philosophy-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.value-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.value-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.value-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.value-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.value-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* Animasi untuk Cards */
+.philosophy-card {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.philosophy-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(45deg);
+    transition: all 0.8s ease;
+    opacity: 0;
+}
+
+.philosophy-card:hover::after {
+    opacity: 1;
+    transform: rotate(45deg) translate(50%, 50%);
+}
+
+.philosophy-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    animation: float 6s ease-in-out infinite;
+}
+
+.philosophy-card:hover .card-icon {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Animasi untuk Value Items */
+.value-item {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.value-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(9, 0, 138, 0.05) 0%, rgba(0, 8, 121, 0.01) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    border-radius: 12px;
+}
+
+.value-item:hover::before {
+    opacity: 1;
+}
+
+.value-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.value-icon i {
+    transition: all 0.5s ease;
+}
+
+.value-item:hover .value-icon i {
+    transform: rotate(360deg);
+}
+
+/* Animasi untuk Commitment Section */
+.commitment-section {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+.commitment-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: all 1.5s ease;
+}
+
+.commitment-section:hover::after {
+    left: 100%;
+}
+
+.commitment-content h3 {
+    position: relative;
+    display: inline-block;
+}
+
+.commitment-content h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-bg);
+    transition: width 0.5s ease;
+}
+
+.commitment-section:hover .commitment-content h3::after {
+    width: 80%;
+}
+
+/* Animasi untuk Menu Sidebar */
+.menu-item a {
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.menu-item a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.4s ease;
+}
+
+.menu-item:hover a::before {
+    width: 100%;
+}
+
+/* Animasi untuk Scroll Progress */
+.progress-wrap {
+    transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.progress-wrap:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(9, 0, 138, 0.3);
+}
+
+.progress-wrap svg.progress-circle path {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Animasi Glassmorphism untuk Cards */
+.philosophy-card, .value-item {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Animasi Staggered untuk Value Items */
+.values-container .value-item:nth-child(1) {
+    animation: fadeInStagger 0.6s ease 0.1s forwards;
+    opacity: 0;
+}
+
+.values-container .value-item:nth-child(2) {
+    animation: fadeInStagger 0.6s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.values-container .value-item:nth-child(3) {
+    animation: fadeInStagger 0.6s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.values-container .value-item:nth-child(4) {
+    animation: fadeInStagger 0.6s ease 0.4s forwards;
+    opacity: 0;
+}
+
+.values-container .value-item:nth-child(5) {
+    animation: fadeInStagger 0.6s ease 0.5s forwards;
+    opacity: 0;
+}
+
+/* Animasi untuk Philosophy Intro */
+.philosophy-intro h2 {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.philosophy-intro h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+}
+
+/* Animasi untuk Navbar saat Scroll */
+.navbar {
+    transition: all 0.5s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Animasi 3D Tilt untuk Cards */
+.philosophy-card, .value-item {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+
+.social-links a:hover {
+    transform: translateY(-8px) scale(1.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Kelas untuk elemen yang belum terlihat */
+.scroll-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+/* Kelas untuk elemen yang muncul saat di-scroll */
+.scroll-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Efek scroll untuk elemen berbeda */
+.scroll-fade-left.scroll-visible {
+    animation: fadeInLeft 0.8s ease forwards;
+}
+
+.scroll-fade-right.scroll-visible {
+    animation: fadeInRight 0.8s ease forwards;
+}
+
+.scroll-fade-up.scroll-visible {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.scroll-zoom.scroll-visible {
+    animation: zoomIn 0.8s ease forwards;
+}
+
+.scroll-bounce.scroll-visible {
+    animation: bounceIn 0.8s ease forwards;
+}
+
+/* Efek Parallax untuk Scrolling */
+.parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: transform 0.5s ease-out;
+}
+
+/* Efek Sticky untuk Sidebar */
+.sticky-sidebar {
+    position: sticky;
+    top: 100px;
+    transition: all 0.3s ease;
+}
+
+/* Efek Reveal untuk Sections */
+.reveal-section {
+    position: relative;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.reveal-section.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Efek Scroll untuk Hero Banner */
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+    background-attachment: scroll !important; /* Memastikan tidak ada efek parallax */
+}
+
+.hero-banner .background-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none !important; /* Memastikan tidak ada transformasi */
+    transition: none !important; /* Memastikan tidak ada transisi */
+}
+
+/* Efek Scroll untuk Cards */
+.scroll-card {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    will-change: transform, box-shadow;
+}
+
+.scroll-card.active {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Efek Scroll Progress Indicator */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    z-index: 9999;
+    transition: width 0.2s ease;
+}
+
+/* Efek Scroll untuk Text Reveal */
+.text-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.text-reveal span {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.text-reveal.active span {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Efek Scroll untuk Counter */
+.counter-section {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.counter-item {
+    margin: 1rem;
+}
+
+.counter-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.counter-title {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+/* Efek 3D Scroll */
+.scroll-3d-container {
+    perspective: 1000px;
+}
+
+.scroll-3d-item {
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.scroll-3d-item.active {
+    transform: rotateY(10deg);
+}
+
+/* Efek Scroll untuk Timeline */
+.timeline-scroll {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-scroll::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 0;
+    background: var(--primary-color);
+    transition: height 1s ease;
+}
+
+.timeline-scroll.active::before {
+    height: 100%;
+}
+
+/* Efek Scroll untuk Image Reveal */
+.image-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-reveal img {
+    transform: scale(1.2);
+    transition: transform 1s ease;
+}
+
+.image-reveal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    transform: translateX(-100%);
+    transition: transform 0.8s ease;
+}
+
+.image-reveal.active img {
+    transform: scale(1);
+}
+
+.image-reveal.active::after {
+    transform: translateX(100%);
+}
+
+/* Footer Styles */
+footer {
+    background-color: #303038; /* Warna biru tua yang konsisten */
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 30px; /* Jarak antar kolom */
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 280px; /* Lebar minimum untuk responsivitas */
+    margin-bottom: 30px;
+}
+
+.footer-column h3 {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background-color: #09008a; /* Aksen warna oranye/emas */
+}
+
+.footer-column p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.footer-column.about-ksjp p {
+    color: #e0e0e0; /* Sedikit lebih terang dari putih murni untuk kontras */
+}
+
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links ul li {
+    margin-bottom: 10px;
+}
+
+.quick-links ul li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.quick-links ul li a:hover {
+    color: #f0ad4e; /* Aksen warna saat hover */
+    padding-left: 5px;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+}
+
+.contact-info p i {
+    margin-right: 10px;
+    color: #ffffff; /* Aksen warna untuk ikon */
+    width: 20px; /* Agar ikon sejajar */
+    text-align: center;
+}
+
+.contact-info a {
+    color: #e0e0e0;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    color: #f0ad4e;
+}
+
+.social-media {
+    margin-top: 20px;
+}
+
+.social-media a {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-media a:hover {
+    color: #f0ad4e; /* Aksen warna saat hover */
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #c0c0c0;
+}
+
+/* Responsive adjustments untuk footer */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center; /* Pusatkan kolom pada layar kecil */
+        text-align: center; /* Pusatkan teks dalam kolom */
+    }
+
+    .footer-column {
+        min-width: 100%; /* Kolom mengambil lebar penuh */
+        margin-bottom: 40px;
+    }
+
+    .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%); /* Pusatkan garis bawah judul */
+    }
+
+    .contact-info p {
+        justify-content: center; /* Pusatkan item info kontak */
+    }
+}

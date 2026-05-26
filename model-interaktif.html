@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Interaktif Plywood - KSJP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/model-interaktif.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div id="progressBar" class="progress-bar"></div>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="index.html" class="logo">
+                    <img src="css/assets/KSJP Logo[1].png" alt="KJP Logo" />
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">BERANDA</a></li>
+                    <li class="has-dropdown">
+                        <a href="#">TENTANG KAMI</a>
+                        <ul class="about-dropdown">
+                            <li><a href="brief-profile.html">Profil</a></li>
+                            <li><a href="history.html">Sejarah</a></li>
+                            <li><a href="philosophy.html">Visi, Misi, dan Nilai Perusahaan</a></li>
+                            <li><a href="factory.html">Manufaktur</a></li>
+                            <li><a href="market.html">Pasar</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#products">PLYWOOD</a></li>
+                    <li><a href="proses.html">PROSES</a></li>
+                    <li><a href="contact.html">KONTAK</a></li>
+                </ul>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search products..." />
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                
+                <div class="menu-toggle">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Model 3D Section -->
+    <section class="model-section">
+        <div class="container">
+            <h1 class="section-title">Model Interaktif Plywood</h1>
+            <p class="section-description">Jelajahi struktur plywood kami dengan model 3D interaktif. Pelajari bagaimana lapisan-lapisan veneer disusun untuk menciptakan produk yang kuat dan stabil.</p>
+            
+            <div class="model-container">
+                <div class="model-controls">
+                    <button id="explodeBtn" class="model-btn"><i class="fas fa-cubes"></i> Explode View</button>
+                    <button id="rotateBtn" class="model-btn"><i class="fas fa-sync"></i> Rotate</button>
+                    <button id="resetBtn" class="model-btn"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+                
+                <div class="model-wrapper">
+                    <div id="plywoodModel"></div>
+                    
+                    <div class="model-info">
+                        <div class="layer-info" id="faceVeneer">
+                            <h3>1</h3>
+                            <h4>Face Veneer</h4>
+                            <p>Lapisan luar dengan kualitas visual terbaik</p>
+                        </div>
+                        
+                        <div class="layer-info" id="crossBand">
+                            <h3>2</h3>
+                            <h4>Cross Band</h4>
+                            <p>Lapisan dengan arah serat melintang untuk kekuatan</p>
+                        </div>
+                        
+                        <div class="layer-info" id="core">
+                            <h3>3</h3>
+                            <h4>Core</h4>
+                            <p>Lapisan tengah untuk stabilitas dimensi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Tentang KSJP</h3>
+            <p>Produsen plywood terkemuka yang berkomitmen pada kualitas dan keberlanjutan</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Magelang, Jawa Tengah, Indonesia</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+62 xxx xxxx xxxx</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@ksjp.co.id</span>
+                </div>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h3>Tautan Cepat</h3>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="brief-profile.html">Tentang Kami</a></li>
+              <li><a href="plywood.html">Plywood</a></li>
+              <li><a href="proses.html">Proses</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Hubungi Kami</h3>
+            <div class="social-links">
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Kencanasari Jayaprima. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 PT. Kayu Sengon Jaya Perkasa. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/model-interaktif.js"></script>
+</body>
+</html>

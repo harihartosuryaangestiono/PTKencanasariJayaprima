@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="title" content="KSJP - Proses Pembuatan Plywood">
+    <meta name="description" content="Proses pembuatan plywood berkualitas tinggi oleh PT Kencanasari Jaya Prima">
+    <meta name="keywords" content="KSJP, PT Kencanasari Jaya Prima, Plywood, Kayu Lapis, Proses Produksi">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="KSJP - Proses Pembuatan Plywood">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="css/assets/KSJP Logo[1].png">
+    <meta property="og:url" content="https://www.ksjp.co.id/proses">
+    <meta property="og:description" content="Proses pembuatan plywood berkualitas tinggi oleh PT Kencanasari Jaya Prima">
+    
+    <title>Kencanasari Jaya Prima - Proses Pembuatan Plywood</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="css/assets/KSJP Logo[1].png">
+    
+    <!-- Fonts and Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Teko:wght@400;600&display=swap" rel="stylesheet">
+    <link href="css/proses.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+          <div class="navbar-container">
+            <a href="index.html" class="logo">
+              <img src="css/assets/KSJP Logo[1].png" alt="KJP Logo" />
+            </a>
+            
+            <ul class="nav-links">
+              <li><a href="index.html">BERANDA</a></li>
+              <li class="has-dropdown">
+                <a href="#">TENTANG KAMI</a>
+                <ul class="about-dropdown">
+                    <li><a href="brief-profile.html">Profil</a></li>
+                    <li><a href="history.html">Sejarah</a></li>
+                    <li><a href="philosophy.html">Visi, Misi, dan Nilai Perusahaan</a></li>
+                    <li><a href="factory.html">Manufaktur</a></li>
+                    <li><a href="market.html">Pasar</a></li>
+                </ul>
+              </li>
+              <li><a href="plywood.html">PLYWOOD</a></li>
+              <li class="active"><a href="proses.html">PROSES</a></li>
+              <li><a href="contact.html">KONTAK</a></li>
+            </ul>
+            
+            <div class="search-container">
+              <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products..." />
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+              </div>
+              <div class="search-results" id="searchResults"></div>
+            </div>
+            
+            <div class="menu-toggle">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <!-- Banner Section With Overlay -->
+    <section class="process-hero">
+        <div class="background-image">
+            <img src="css/assets/hero.png" alt="Background Factory">
+        </div>
+        <div class="overlay">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="subtitle" data-aos="fade-up" data-aos-delay="100">TEKNOLOGI PRODUKSI</p>
+                    <h1 class="title" data-aos="fade-up" data-aos-delay="300">PROSES PEMBUATAN PLYWOOD</h1>
+                    <p class="description" data-aos="fade-up" data-aos-delay="500">Menghadirkan teknologi modern dan inovasi dalam setiap tahap produksi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Overview -->
+    <section class="process-overview">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Proses</h2>
+            <p class="section-description" data-aos="fade-up" data-aos-delay="200">
+                Proses pembuatan plywood di PT Kencanasari Jayaprima menggabungkan teknologi modern dengan keahlian tradisional untuk menghasilkan produk berkualitas tinggi. Berikut adalah tahapan utama dalam proses produksi kami:
+            </p>
+            
+            <div class="process-diagram" data-aos="zoom-in" data-aos-delay="400">
+                <div class="process-line"></div>
+                <div class="process-steps">
+                    <div class="process-step" data-step="1">
+                        <div class="step-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Pemilihan Kayu</h3>
+                            <p>Seleksi bahan baku berkualitas</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="2">
+                        <div class="step-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Pengupasan</h3>
+                            <p>Pembuatan veneer</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="3">
+                        <div class="step-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Pengeringan</h3>
+                            <p>Pengurangan kadar air</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="4">
+                        <div class="step-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Perakitan</h3>
+                            <p>Penyusunan lapisan</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="5">
+                        <div class="step-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Pengepresan</h3>
+                            <p>Penyatuan lapisan</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="6">
+                        <div class="step-icon">
+                            <i class="fas fa-crop-alt"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Pemotongan</h3>
+                            <p>Pembentukan ukuran</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="7">
+                        <div class="step-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Kontrol Kualitas</h3>
+                            <p>Pemeriksaan standar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Process -->
+    <section class="detailed-process">
+        <div class="container">
+            <div class="process-tabs">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="tab1">Pemilihan Kayu</button>
+                    <button class="tab-btn" data-tab="tab2">Pengupasan</button>
+                    <button class="tab-btn" data-tab="tab3">Pengeringan</button>
+                    <button class="tab-btn" data-tab="tab4">Perakitan</button>
+                    <button class="tab-btn" data-tab="tab5">Pengepresan</button>
+                    <button class="tab-btn" data-tab="tab6">Pemotongan</button>
+                    <button class="tab-btn" data-tab="tab7">Kontrol Kualitas</button>
+                </div>
+                
+                <div class="tabs-content">
+                    <div class="tab-content active" id="tab1">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Pemilihan Kayu</h3>
+                                <p>Proses dimulai dengan pemilihan kayu berkualitas tinggi dari sumber yang berkelanjutan. Kami menggunakan berbagai jenis kayu seperti sengon, jabon, dan kayu keras lainnya yang memenuhi standar kualitas kami.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Seleksi ketat bahan baku</li>
+                                    <li><i class="fas fa-check"></i> Sumber kayu berkelanjutan</li>
+                                    <li><i class="fas fa-check"></i> Pemeriksaan kualitas awal</li>
+                                    <li><i class="fas fa-check"></i> Pengelompokan berdasarkan jenis dan kualitas</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/log.jpg" alt="Pemilihan Kayu">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-tree"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab2">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Pengupasan Veneer</h3>
+                                <p>Kayu log diproses melalui mesin rotary untuk menghasilkan lembaran veneer tipis. Proses ini menggunakan teknologi presisi tinggi untuk memastikan ketebalan yang konsisten dan kualitas permukaan yang optimal.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Teknologi rotary cutting modern</li>
+                                    <li><i class="fas fa-check"></i> Kontrol ketebalan otomatis</li>
+                                    <li><i class="fas fa-check"></i> Pengupasan presisi tinggi</li>
+                                    <li><i class="fas fa-check"></i> Sortasi veneer berdasarkan kualitas</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/pengupasan.jpg" alt="Pengupasan Veneer">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-cut"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab3">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Pengeringan</h3>
+                                <p>Lembaran veneer dikeringkan dalam oven khusus dengan kontrol suhu dan kelembaban yang presisi. Proses ini mengurangi kadar air hingga tingkat optimal untuk memastikan stabilitas dimensi dan kekuatan ikatan.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Sistem pengeringan terkomputerisasi</li>
+                                    <li><i class="fas fa-check"></i> Kontrol suhu dan kelembaban presisi</li>
+                                    <li><i class="fas fa-check"></i> Efisiensi energi tinggi</li>
+                                    <li><i class="fas fa-check"></i> Pemantauan kadar air real-time</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/Pengering.jpg" alt="Pengeringan Veneer">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-wind"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab4">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Perakitan Lapisan</h3>
+                                <p>Lembaran veneer disusun dengan pola serat yang bersilangan untuk memberikan kekuatan maksimal. Perekat khusus diaplikasikan di antara lapisan untuk memastikan ikatan yang kuat dan tahan lama.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Penyusunan lapisan dengan presisi</li>
+                                    <li><i class="fas fa-check"></i> Penggunaan perekat ramah lingkungan</li>
+                                    <li><i class="fas fa-check"></i> Kontrol aplikasi perekat otomatis</li>
+                                    <li><i class="fas fa-check"></i> Pola serat bersilangan untuk kekuatan optimal</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/perakitan.jpg" alt="Perakitan Lapisan">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-layer-group"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab5">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Pengepresan</h3>
+                                <p>Lapisan veneer yang telah disusun dimasukkan ke dalam mesin press hidrolik dengan kontrol tekanan dan suhu tinggi. Proses ini menyatukan lapisan-lapisan veneer menjadi panel plywood yang solid.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Teknologi hot press canggih</li>
+                                    <li><i class="fas fa-check"></i> Kontrol tekanan dan suhu otomatis</li>
+                                    <li><i class="fas fa-check"></i> Sistem pemantauan proses real-time</li>
+                                    <li><i class="fas fa-check"></i> Waktu pengepresan optimal untuk hasil terbaik</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/press.jpg" alt="Pengepresan">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-compress-arrows-alt"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab6">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Pemotongan dan Penghalusan</h3>
+                                <p>Panel plywood dipotong sesuai dengan ukuran standar atau spesifikasi khusus menggunakan mesin pemotong presisi tinggi. Selanjutnya, panel dihaluskan untuk mendapatkan permukaan yang rata dan halus.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Pemotongan dengan teknologi CNC</li>
+                                    <li><i class="fas fa-check"></i> Penghalusan permukaan otomatis</li>
+                                    <li><i class="fas fa-check"></i> Kontrol dimensi presisi</li>
+                                    <li><i class="fas fa-check"></i> Minimalisasi limbah produksi</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/hero.png" alt="Pemotongan dan Penghalusan">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-crop-alt"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab7">
+                        <div class="content-grid">
+                            <div class="content-text" data-aos="fade-right">
+                                <h3>Kontrol Kualitas</h3>
+                                <p>Setiap panel plywood melewati serangkaian pemeriksaan kualitas ketat untuk memastikan kesesuaian dengan standar industri dan spesifikasi pelanggan. Kami menggunakan teknologi pemindaian canggih dan inspeksi visual oleh tenaga ahli.</p>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check"></i> Pemindaian ultrasonik untuk deteksi cacat</li>
+                                    <li><i class="fas fa-check"></i> Pengujian kekuatan dan ketahanan</li>
+                                    <li><i class="fas fa-check"></i> Verifikasi dimensi dan ketebalan</li>
+                                    <li><i class="fas fa-check"></i> Sertifikasi kualitas internasional</li>
+                                </ul>
+                            </div>
+                            <div class="content-visual" data-aos="fade-left">
+                                <div class="visual-container">
+                                    <div class="visual-image">
+                                        <img src="css/assets/qt.jpg" alt="Kontrol Kualitas">
+                                    </div>
+                                    <div class="visual-overlay">
+                                        <div class="overlay-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Plywood Model Section -->
+<section class="plywood-model-section">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Struktur Plywood</h2>
+        <p class="section-description" data-aos="fade-up" data-aos-delay="200">
+            Plywood terdiri dari beberapa lapisan veneer yang disusun dengan arah serat bersilangan untuk memberikan kekuatan dan stabilitas maksimal. Berikut adalah model interaktif yang menunjukkan struktur standar plywood sesuai ketentuan industri:
+        </p>
+        
+        <div class="model-container" data-aos="fade-up" data-aos-delay="400">
+            <div id="plywoodModel" class="plywood-model-container">
+                <!-- Model 3D akan dirender di sini oleh JavaScript -->
+            </div>
+            
+            <div class="model-controls">
+                <div class="control-group">
+                    <button id="rotateLeft" class="control-btn"><i class="fas fa-undo"></i> Putar Kiri</button>
+                    <button id="rotateRight" class="control-btn"><i class="fas fa-redo"></i> Putar Kanan</button>
+                </div>
+                <div class="control-group">
+                    <button id="zoomIn" class="control-btn"><i class="fas fa-search-plus"></i> Perbesar</button>
+                    <button id="zoomOut" class="control-btn"><i class="fas fa-search-minus"></i> Perkecil</button>
+                </div>
+                <div class="control-group">
+                    <button id="explodeView" class="control-btn"><i class="fas fa-layer-group"></i> Tampilkan Lapisan</button>
+                    <button id="resetView" class="control-btn"><i class="fas fa-sync"></i> Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="layer-info-container" data-aos="fade-up" data-aos-delay="600">
+            <h3 class="layer-info-title">Komposisi Lapisan Plywood</h3>
+            <div class="layer-info-grid">
+                <div class="layer-info-item" data-layer="face">
+                    <div class="layer-icon">F</div>
+                    <div class="layer-info">
+                        <h4>Face Veneer</h4>
+                        <p>Lapisan luar dengan kualitas terbaik, biasanya dari kayu pilihan dengan serat yang indah. Ketebalan: 0.6mm.</p>
+                    </div>
+                </div>
+                <div class="layer-info-item" data-layer="crossband">
+                    <div class="layer-icon">C</div>
+                    <div class="layer-info">
+                        <h4>Cross Band</h4>
+                        <p>Lapisan dengan arah serat tegak lurus terhadap face dan back veneer. Memberikan kekuatan struktural. Ketebalan: 1.5mm.</p>
+                    </div>
+                </div>
+                <div class="layer-info-item" data-layer="core">
+                    <div class="layer-icon">K</div>
+                    <div class="layer-info">
+                        <h4>Core</h4>
+                        <p>Lapisan tengah yang memberikan kekuatan dan stabilitas pada plywood. Biasanya lebih tebal. Ketebalan: 2.5mm.</p>
+                    </div>
+                </div>
+                <div class="layer-info-item" data-layer="back">
+                    <div class="layer-icon">B</div>
+                    <div class="layer-info">
+                        <h4>Back Veneer</h4>
+                        <p>Lapisan belakang dengan kualitas baik, meskipun kadang tidak sebaik face veneer. Ketebalan: 0.6mm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="plywood-standards" data-aos="fade-up" data-aos-delay="800">
+            <h3 class="standards-title">Standar Industri Plywood</h3>
+            <div class="standards-grid">
+                <div class="standard-item">
+                    <div class="standard-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h4>Ketebalan Standar</h4>
+                    <p>3mm, 6mm, 9mm, 12mm, 15mm, 18mm, dan 25mm sesuai dengan jumlah lapisan.</p>
+                </div>
+                <div class="standard-item">
+                    <div class="standard-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h4>Kekuatan Struktural</h4>
+                    <p>Arah serat bersilangan memberikan kekuatan dan stabilitas dimensi yang optimal.</p>
+                </div>
+                <div class="standard-item">
+                    <div class="standard-icon"><i class="fas fa-water"></i></div>
+                    <h4>Ketahanan Kelembaban</h4>
+                    <p>Lem berkualitas tinggi menjamin ketahanan terhadap kelembaban dan perubahan cuaca.</p>
+                </div>
+                <div class="standard-item">
+                    <div class="standard-icon"><i class="fas fa-certificate"></i></div>
+                    <h4>Sertifikasi</h4>
+                    <p>Produk kami memenuhi standar SNI, JAS, dan ISO untuk kualitas dan keamanan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Quality Standards -->
+    <section class="quality-standards">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Standar Kualitas</h2>
+            <p class="section-description" data-aos="fade-up" data-aos-delay="200">
+                Kami berkomitmen untuk menghasilkan plywood berkualitas tinggi yang memenuhi standar internasional dan kebutuhan spesifik pelanggan.
+            </p>
+            
+            <div class="standards-grid">
+                <div class="standard-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>ISO 9001</h3>
+                    <p>Sistem manajemen kualitas tersertifikasi untuk memastikan konsistensi produk</p>
+                </div>
+                
+                <div class="standard-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>FSC Certified</h3>
+                    <p>Menggunakan kayu dari sumber yang dikelola secara berkelanjutan</p>
+                </div>
+                
+                <div class="standard-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>E0 Emission</h3>
+                    <p>Standar emisi formaldehida terendah untuk kualitas udara dalam ruangan</p>
+                </div>
+                
+                <div class="standard-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>JAS Certified</h3>
+                    <p>Memenuhi standar Jepang untuk produk kayu berkualitas tinggi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Section -->
+    <section class="innovation-section">
+        <div class="container">
+            <div class="innovation-content">
+                <div class="innovation-text" data-aos="fade-right">
+                    <h2 class="section-title">Inovasi Berkelanjutan</h2>
+                    <p>Di PT Kencanasari Jayaprima, kami terus berinovasi untuk meningkatkan proses produksi dan kualitas produk. Investasi kami dalam teknologi terbaru dan penelitian memungkinkan kami untuk:</p>
+                    <ul>
+                        <li><i class="fas fa-arrow-right"></i> Mengurangi dampak lingkungan</li>
+                        <li><i class="fas fa-arrow-right"></i> Meningkatkan efisiensi produksi</li>
+                        <li><i class="fas fa-arrow-right"></i> Mengembangkan produk baru yang inovatif</li>
+                        <li><i class="fas fa-arrow-right"></i> Memenuhi kebutuhan pasar yang berkembang</li>
+                    </ul>
+                </div>
+                <div class="innovation-image" data-aos="fade-left">
+                    <!-- <img src="css/assets/innovation.jpg" alt="Inovasi Teknologi"> -->
+                    <div class="image-overlay">
+                        <div class="play-button" id="videoBtn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="video-container">
+                <iframe width="560" height="315" src="" title="Process Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+          <div class="footer-column about-ksjp">
+            <h3>PT KENCANASARI JAYAPRIMA</h3>
+            <p>Produsen plywood premium Indonesia yang berkomitmen pada kualitas, inovasi, dan keberlanjutan. Kami menyediakan solusi kayu lapis terbaik untuk berbagai kebutuhan industri.</p>
+          </div>
+          <div class="footer-column quick-links">
+            <h3>Tautan Cepat</h3>
+            <ul>
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="brief-profile.html">Profil Singkat</a></li>
+              <li><a href="philosophy.html">Visi & Misi</a></li>
+              <li><a href="plywood.html">Produk Plywood</a></li>
+              <li><a href="proses.html">Proses Produksi</a></li>
+              <li><a href="contact.html">Kontak Kami</a></li>
+            </ul>
+          </div>
+          <div class="footer-column contact-us">
+            <h3>Hubungi Kami</h3>
+            <div class="contact-info">
+              <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Magelang - Purworejo KM 12, Tempuran, Magelang, Jawa Tengah, Indonesia</p>
+              <p><i class="fas fa-phone"></i> +62 293 3301650</p>
+              <p><i class="fas fa-envelope"></i> <a href="mailto:info@ksjp.co.id">info@ksjp.co.id</a></p>
+            </div>
+            <div class="social-media">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 PT Kencanasari Jayaprima. Hak Cipta Dilindungi.</p>
+        </div>
+      </footer>
+
+    <!-- Scroll to top button -->
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="js/proses.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+</body>
+</html>
